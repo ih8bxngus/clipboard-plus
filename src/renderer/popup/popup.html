@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <link rel="stylesheet" href="popup.css">
+  <title>Clipboard+</title>
+</head>
+<body>
+  <div id="panel">
+    <!-- Draggable header -->
+    <div id="header">
+      <span class="title">Clipboard+</span>
+      <div id="header-actions">
+        <button id="minimize-btn" class="header-btn" title="Hide">&#x2212;</button>
+      </div>
+    </div>
+
+    <!-- Clipboard list -->
+    <ul id="clipboard-list"></ul>
+    <div id="empty-state">
+      <p>No clipboard items yet</p>
+      <p class="hint">Copy something to get started</p>
+    </div>
+
+    <!-- Settings section (revealed when window is tall enough) -->
+    <div id="settings-section">
+      <div id="settings-divider">
+        <span>Settings</span>
+      </div>
+
+      <div class="setting-group">
+        <label for="maxSlots">History Slots</label>
+        <div class="range-row">
+          <input type="range" id="maxSlots" min="5" max="10" step="1">
+          <span id="maxSlotsValue" class="range-value">10</span>
+        </div>
+      </div>
+
+      <div class="setting-group">
+        <label for="pollInterval">Check Interval</label>
+        <div class="range-row">
+          <input type="range" id="pollInterval" min="200" max="2000" step="100">
+          <span id="pollIntervalValue" class="range-value">500ms</span>
+        </div>
+      </div>
+
+      <div class="setting-group checkbox-group">
+        <label>
+          <input type="checkbox" id="startOnBoot">
+          <span>Start on boot</span>
+        </label>
+      </div>
+
+      <div class="settings-actions">
+        <button id="saveBtn">Save</button>
+        <span id="status"></span>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
